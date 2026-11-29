@@ -663,18 +663,20 @@ spec:
         resources:
           requests:
             cpu: 200m
-            memory: 180Mi
+            memory: 256Mi
           limits:
-            cpu: 300m
-            memory: 300Mi
+            cpu: 500m
+            memory: 512Mi
         readinessProbe:
-          initialDelaySeconds: 20
+          initialDelaySeconds: 60
           periodSeconds: 15
+          timeoutSeconds: 5
           exec:
             command: ["/bin/grpc_health_probe", "-addr=:9555"]
         livenessProbe:
-          initialDelaySeconds: 20
+          initialDelaySeconds: 60
           periodSeconds: 15
+          timeoutSeconds: 5
           exec:
             command: ["/bin/grpc_health_probe", "-addr=:9555"]
 ---
